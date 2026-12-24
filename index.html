@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matter Quest | AP Chemistry 3.3</title>
+<style>
+:root{--ink:#17233c;--muted:#66728a;--blue:#3978f6;--purple:#8157e8;--pink:#ff6f91;--yellow:#ffd45c;--mint:#55c9a5;--paper:#f7f8ff;--white:#fff;--line:#e7eaf4;--shadow:0 12px 35px rgba(38,54,99,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:11px 16px;font-weight:750;background:var(--blue);color:white;transition:.18s}button:hover{transform:translateY(-1px);filter:brightness(1.04)}button.secondary{background:#edf1ff;color:#3159b9}button.ghost{background:white;color:var(--ink);border:1px solid var(--line)}button.small{padding:8px 12px;font-size:.9rem}
+a{color:#315fc5;font-weight:700}header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:950;letter-spacing:-.04em;font-size:1.25rem}.brand span{color:var(--purple)}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:#53617c;font-size:.88rem;padding:7px 10px;border-radius:10px}.navlinks a:hover{background:#f0f2ff;color:var(--blue)}
+main{max-width:1160px;margin:auto;padding:26px 22px 80px}.hero{background:linear-gradient(125deg,#e7f1ff 0%,#f1eaff 54%,#fff0f4 100%);border-radius:28px;padding:42px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;overflow:hidden;position:relative}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#5d65a5}.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:.98;letter-spacing:-.06em;margin:12px 0}.hero p{font-size:1.08rem;color:#52617e;max-width:600px}.hero-art{min-height:230px;display:grid;place-items:center;position:relative}.orbit{width:230px;height:230px;border:2px dashed rgba(91,93,190,.3);border-radius:50%;position:relative;animation:spin 24s linear infinite}.orb{position:absolute;width:35px;height:35px;border-radius:50%;box-shadow:inset -5px -6px 0 rgba(0,0,0,.1),0 7px 15px rgba(0,0,0,.12)}.orb:nth-child(1){background:#4e8df7;top:8px;left:90px}.orb:nth-child(2){background:#ff759a;right:5px;top:90px}.orb:nth-child(3){background:#ffd45c;bottom:8px;left:90px}.orb:nth-child(4){background:#5ac9a6;left:5px;top:90px}.core{position:absolute;inset:0;margin:auto;width:105px;height:105px;border-radius:32px;background:white;display:grid;place-items:center;font-size:2.8rem;box-shadow:var(--shadow);animation:bob 3s ease-in-out infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.pill{border-radius:999px;padding:6px 11px;background:white;color:#596783;font-size:.8rem;font-weight:800}.pill.ap{background:#e3f8ef;color:#167d5d}.pill.extra{background:#fff1d5;color:#986000}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.75);padding:12px 14px;border-radius:15px;max-width:420px}.progress-label{display:flex;justify-content:space-between;font-size:.83rem;font-weight:800}.progress{height:9px;background:#e6e9f5;border-radius:99px;margin-top:8px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));transition:.3s}
+.section{margin-top:42px;scroll-margin-top:85px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.section h2{font-size:clamp(1.7rem,4vw,2.35rem);letter-spacing:-.04em;margin:3px 0}.sub{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:21px;padding:22px;box-shadow:var(--shadow)}.card h3{margin:4px 0 8px;font-size:1.2rem}.card p{color:#596783}.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px;font-size:.73rem;font-weight:900;letter-spacing:.04em}.tag.ap{background:#e4f8ef;color:#137b59}.tag.extra{background:#fff0d0;color:#925c00}.tag.skill{background:#eeeaff;color:#6848bc}.lesson{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.lesson:nth-child(even) .lesson-visual{order:2}.lesson-visual{background:linear-gradient(145deg,#edf4ff,#f8edff);border-radius:18px;padding:15px;min-height:190px;display:grid;place-items:center}.lesson-visual svg{width:100%;max-width:360px}.keyline{border-left:4px solid var(--blue);padding:9px 13px;background:#f3f6ff;border-radius:0 12px 12px 0;margin:12px 0;color:#40516f}.callout{background:#fff8e8;border:1px solid #ffe7ad;border-radius:15px;padding:14px;color:#76531a;margin-top:12px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{padding:11px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f5f6fc;color:#4b5873}
+.labbox{background:#17233c;color:white;border-radius:24px;padding:22px;overflow:hidden}.labtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.labtop p{color:#bfc9e1;margin:3px 0}.lab-controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.lab-controls button{background:#34466d}.lab-controls button.active{background:#ffd45c;color:#3d3151}.lab-stage{display:grid;grid-template-columns:1fr 260px;gap:18px;align-items:center}.particle-box{height:270px;border:2px solid #91a6d4;border-radius:17px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#26395f,#1b2947)}.particle{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#70b8ff 40%,#3978f6 75%);box-shadow:0 0 12px rgba(93,166,255,.4);transform:translate(-50%,-50%)}.lab-side{background:#233455;border-radius:16px;padding:15px}.lab-side label{display:block;font-weight:800;font-size:.87rem;margin:12px 0 5px}.lab-side input{width:100%;accent-color:#ffd45c}.lab-side p{color:#c6d0e6;font-size:.9rem}.lab-feedback{margin-top:14px;background:#263a60;border-radius:13px;padding:12px;color:#eaf0ff}
+.game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.game-tabs button{background:#edf1ff;color:#425b9a}.game-tabs button.active{background:var(--purple);color:white}.game-panel{display:none}.game-panel.active{display:block}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}.choice{background:#f5f6fc;color:#293957;border:2px solid transparent;text-align:left}.choice:hover{border-color:#b7c7ff}.feedback{padding:12px;border-radius:13px;background:#f1f8ff;color:#385274;margin-top:12px;display:none}.feedback.show{display:block}.flashcard{min-height:190px;background:linear-gradient(135deg,#f0eaff,#e8f5ff);border:1px solid #e0ddfa;border-radius:20px;padding:25px;display:grid;place-items:center;text-align:center;cursor:pointer}.flashcard .big{font-size:1.3rem;font-weight:850}.flashcard small{color:#66728a}.flash-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.question{border-bottom:1px solid var(--line);padding:17px 0}.question:last-child{border:0}.question p{font-weight:800}.question label{display:block;padding:7px 10px;border-radius:10px;cursor:pointer}.question label:hover{background:#f5f6fc}.question input{margin-right:8px;accent-color:var(--blue)}.score{font-size:1.3rem;font-weight:900}.resource{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.resource:last-child{border:0}.resource p{margin:3px 0;color:var(--muted);font-size:.9rem}.footer{margin-top:45px;text-align:center;color:#7c879c;font-size:.85rem}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:28px}.hero-art{min-height:180px}.orbit{width:175px;height:175px}.core{width:80px;height:80px}.grid,.lesson,.lab-stage{grid-template-columns:1fr}.lesson:nth-child(even) .lesson-visual{order:0}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:3px}.navlinks a{font-size:.8rem;padding:6px}.choices{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+
+.micro-lesson{max-width:850px;margin:auto;min-height:370px;background:linear-gradient(130deg,#fff 0%,#f0f6ff 55%,#fff0f5 100%)}
+.micro-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lesson-count{font-weight:900;color:#65718b}
+.micro-progress{height:8px;background:#e8eaf4;border-radius:99px;margin:15px 0 24px;overflow:hidden}
+.micro-progress>div{height:100%;width:6.25%;background:linear-gradient(90deg,#3978f6,#8056df,#ff6f91);transition:width .25s}
+.micro-kicker{font-size:.75rem;font-weight:950;letter-spacing:.12em;color:#8056df;text-transform:uppercase}
+.micro-content h3{font-size:clamp(1.5rem,3vw,2.1rem);margin:9px 0}
+.micro-content>p{font-size:1.2rem;line-height:1.7;color:#34415f;max-width:720px;margin:12px 0}
+.micro-example{background:#fff;border-left:4px solid #ffca45;padding:12px 15px;border-radius:0 12px 12px 0;color:#596783;margin-top:18px}
+.micro-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.micro-check{margin-top:18px;padding:15px;background:#fff;border:1px solid #e5e8f2;border-radius:15px}
+.micro-check .choices{grid-template-columns:1fr 1fr}
+.phase-figure{background:linear-gradient(140deg,#f4f8ff,#fff);border:1px solid #e5eaf5;border-radius:17px;padding:12px;margin:15px 0}
+.phase-figure svg{display:block;width:100%;height:auto;max-height:440px}
+.caption-note{font-size:.82rem;color:#71809a}
+@media(max-width:650px){.micro-check .choices{grid-template-columns:1fr}.micro-content>p{font-size:1.05rem}.phase-figure{padding:4px}}
+
+</style>
+
+<style>
+:root{--paper:#fff9f2;--ink:#202744;--blue:#3478f6;--purple:#8056df;--pink:#ff648e;--yellow:#ffca45;--mint:#45c7a0;--line:#ece8f5;--shadow:0 14px 32px rgba(61,54,111,.10)}
+body{background:radial-gradient(circle at 4% 12%,rgba(255,205,91,.16),transparent 22rem),radial-gradient(circle at 96% 30%,rgba(255,112,151,.12),transparent 25rem),#fffaf5}
+header{background:rgba(255,255,255,.88)}
+.brand span{background:linear-gradient(90deg,#8255e8,#f05c9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{background:linear-gradient(125deg,#dff1ff 0%,#f0e6ff 47%,#ffe5ed 100%);box-shadow:0 18px 40px rgba(83,74,147,.12)}
+.hero:after{content:"✦";position:absolute;right:4%;top:8%;font-size:2.2rem;color:#ffb83f;animation:bob 2.8s ease-in-out infinite}
+.card{transition:transform .2s,box-shadow .2s;border-color:#eee8f7}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(61,54,111,.13)}
+button{background:linear-gradient(120deg,#397cf5,#8058df);box-shadow:0 5px 12px rgba(70,94,205,.15)}
+button.secondary{background:#eeeaff;color:#6345bd;box-shadow:none}
+button.ghost{box-shadow:none}
+.tag.ap{background:#dcf8eb;color:#117653}
+.tag.extra{background:#fff0c9;color:#875600}
+.section h2{background:linear-gradient(90deg,#202744,#6a4fba);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lesson-visual{background:linear-gradient(145deg,#e2f3ff,#f4eaff 58%,#fff0f4)}
+.particle-box{background:radial-gradient(circle at 50% 40%,#354c7a,#1b2947)}
+.flashcard{background:linear-gradient(135deg,#f0e7ff,#e1f5ff 60%,#fff0f3);border-color:#e3dafa;box-shadow:inset 0 0 0 1px white}
+.game-tabs button.active{background:linear-gradient(120deg,#8359e7,#ed6d9c)}
+.labbox{background:linear-gradient(135deg,#17233c,#293d68 70%,#493b77);box-shadow:0 15px 34px rgba(29,43,78,.2)}
+.callout{background:linear-gradient(100deg,#fff7df,#fff0e8);border-color:#ffe3a4}
+.progress>div{background:linear-gradient(90deg,#45c7a0,#397cf5,#9b65e8,#ff6c99)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.tag{box-shadow:0 2px 5px rgba(20,30,60,.04)}
+.lesson-visual svg{filter:drop-shadow(0 6px 7px rgba(70,80,140,.10))}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+
+<style>
+/* Readable, scan-friendly teaching layout */
+.lesson p{line-height:1.55}
+.lesson ul,.lesson ol{padding-left:1.25rem;margin:.55rem 0 .8rem}
+.lesson li{margin:.42rem 0;line-height:1.5}
+.lesson h3{margin-bottom:.55rem}
+.lesson .keyline{font-weight:650;line-height:1.5;border-left:4px solid #8056df;background:linear-gradient(90deg,#f0eaff,#f7f3ff);padding:12px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.keyword{display:inline-block;padding:2px 8px;margin:1px 2px;border-radius:7px;background:#e8e4ff;color:#5535a7;font-weight:800}
+.keyword.blue{background:#dff1ff;color:#155d9d}
+.keyword.pink{background:#ffe4ed;color:#a52d5b}
+.keyword.green{background:#ddf7eb;color:#116b4d}
+.keyword.gold{background:#fff0c8;color:#805300}
+.lesson .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px;margin:12px 0}
+.lesson .fact{background:#fff;border:1px solid #e8e4f2;border-radius:12px;padding:11px 12px}
+.lesson .fact b{display:block;margin-bottom:4px;color:#49368b}
+.lesson .remember{border:1px solid #f4d98d;background:#fff8df;border-radius:12px;padding:11px 13px;margin:12px 0}
+.lesson .remember strong{color:#805300}
+.lesson .contrast{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin:12px 0}
+.lesson .contrast>div{border-radius:12px;padding:12px;background:#f4f1ff;border:1px solid #e5def8}
+.lesson .contrast>div:nth-child(2){background:#eaf6ff;border-color:#d7eafb}
+.lesson .contrast>div:nth-child(3){background:#fff0f4;border-color:#f8dce6}
+.lesson .mini-label{font-size:.72rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#7561aa;margin-bottom:5px}
+</style>
+
+</head>
+<body>
+<header><div class="nav"><div class="brand">⚛ MATTER <span>QUEST</span></div><nav class="navlinks"><a href="#learn">Learn</a><a href="#lab">Particle Lab</a><a href="#games">Play</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a></nav></div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">AP CHEMISTRY · TOPIC 3.3</div><h1>Meet the matter<br><span style="color:#7656d9">around you.</span></h1><p>Zoom in. Explore particles. Discover why solids hold their shape, liquids flow, and gases fill every corner.</p>
+ <div class="pills"><span class="pill ap">✓ AP EXAM CONTENT</span><span class="pill">Interactive learning</span><span class="pill">Mini-games + recall</span></div>
+ <button onclick="document.querySelector('#learn').scrollIntoView()">Start learning →</button>
+ <div class="progress-wrap"><div class="progress-label"><span>Your learning journey</span><span id="progressText">0 / 5 completed</span></div><div class="progress"><div id="progressBar"></div></div></div></div>
+ <div class="hero-art"><div class="orbit"><i class="orb"></i><i class="orb"></i><i class="orb"></i><i class="orb"></i></div><div class="core">🧪</div></div>
+</section>
+
+<section class="section" id="learn">
+ <div class="section-head"><div><div class="eyebrow">STAGE 01 · LEARN THE SCIENCE</div><h2>One idea at a time ✨</h2><p class="sub">Read one short step, think about it, then click Next. You can go back whenever you need.</p></div><span class="tag ap">AP EXAM CONTENT</span></div>
+ <div class="card micro-lesson">
+  <div class="micro-top"><span class="tag ap" id="lessonTag">3.3.A.1 · SOLIDS</span><span id="lessonCount" class="lesson-count">1 / 16</span></div>
+  <div class="micro-progress"><div id="lessonProgress"></div></div>
+  <div class="micro-content">
+   <div class="micro-kicker" id="lessonKicker">THE BIG PICTURE</div>
+   <h3 id="lessonTitle">Matter is made of particles.</h3>
+   <p id="lessonSentence">The properties of a solid, liquid or gas can be explained by how its particles are arranged and how they move.</p>
+   <div class="micro-example" id="lessonExample">Keep asking: how close are the particles, and how freely can they move?</div>
+   <div class="micro-check" id="lessonCheck" hidden>
+    <b>Quick check</b><p id="lessonQuestion"></p><div class="choices" id="lessonChoices"></div><div class="feedback" id="lessonFeedback"></div>
+   </div>
+  </div>
+  <div class="micro-actions"><button class="ghost" id="lessonPrev" onclick="lessonPrev()" disabled>← Back</button><button id="lessonNext" onclick="lessonNext()">Next →</button></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>At a glance: the three states</h3><div class="tablewrap"><table><thead><tr><th>Property</th><th>Solid</th><th>Liquid</th><th>Gas</th></tr></thead><tbody>
+ <tr><td>Spacing</td><td>Close together</td><td>Close together</td><td>Far apart on average</td></tr><tr><td>Arrangement</td><td>Fixed positions; may be ordered or disordered</td><td>Not fixed in place</td><td>Random throughout container</td></tr><tr><td>Motion</td><td>Vibrate around positions</td><td>Move past one another</td><td>Rapid, random motion</td></tr><tr><td>Shape</td><td>Definite</td><td>Takes container's shape</td><td>Fills container</td></tr><tr><td>Volume</td><td>Definite</td><td>Definite</td><td>Not definite</td></tr><tr><td>Compressibility</td><td>Very low</td><td>Very low</td><td>High</td></tr></tbody></table></div></div>
+ <div class="callout"><b>AP exam reminder:</b> particle diagrams should show relative spacing, arrangement and motion. Solid particles are not motionless: they vibrate around relatively fixed positions.</div>
+ <button class="small" style="margin-top:15px" onclick="complete('learn',this)">✓ Mark lesson complete</button>
+</section>
+
+<section class="section" id="lab">
+ <div class="section-head"><div><div class="eyebrow">STAGE 02 · EXPERIMENT</div><h2>Particle Lab 🔬</h2><p class="sub">Switch states and adjust the model. Watch how the particles are represented.</p></div><span class="tag ap">AP EXAM CONTENT</span></div>
+ <div class="labbox"><div class="labtop"><div><b>Experiment 01 · Particle arrangement</b><p>Choose a state to inspect its particle model.</p></div><span class="pill" style="background:#31466d;color:#fff">MODEL · NOT TO SCALE</span></div>
+ <div class="lab-controls"><button class="active" data-phase="solid" onclick="setPhase('solid',this)">Solid</button><button data-phase="liquid" onclick="setPhase('liquid',this)">Liquid</button><button data-phase="gas" onclick="setPhase('gas',this)">Gas</button></div>
+ <div class="lab-stage"><div class="particle-box" id="particleBox"></div><div class="lab-side"><b id="phaseTitle">Solid</b><p id="phaseDesc">Particles are <span class="keyword blue">close together</span> and <span class="keyword">vibrate around relatively fixed positions</span>.</p><label for="motion">Motion illustration</label><input id="motion" type="range" min="1" max="5" value="2" oninput="renderParticles()"><label for="spacing">Particle spacing (illustrative)</label><input id="spacing" type="range" min="1" max="5" value="2" oninput="renderParticles()"><p style="font-size:.78rem">All three views use the same number of model particles. The motion is illustrative, not a quantitative simulation; the spacing slider changes the drawing, not a measured physical value.</p><div class="lab-feedback" id="labExplain">Solid particles <span class="keyword">vibrate around relatively fixed positions</span>. They do not flow past one another or undergo overall translation.</div><div class="remember"><strong>AP TAKEAWAY:</strong> Solid particles are not motionless: they <b>vibrate</b>, but do not flow past one another.</div></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Predict before you reveal</h3><p>Which statement best explains why a liquid can flow while a solid keeps its shape?</p><div class="choices"><button class="choice" onclick="labAnswer(this,false)">Liquid particles are much farther apart.</button><button class="choice" onclick="labAnswer(this,true)">Liquid particles can <span class="keyword green">move past one another</span>.</button><button class="choice" onclick="labAnswer(this,false)">Solid particles do not move at all.</button><button class="choice" onclick="labAnswer(this,false)">Liquid particles have no attractions.</button></div><div class="feedback" id="labFeedback"></div></div>
+
+ <div class="card" style="margin-top:15px">
+  <span class="tag skill">PARTICLE DIAGRAM CHALLENGE</span>
+  <h3>Read the model, not just the label.</h3>
+  <p>A particle diagram shows particles <span class="keyword blue">close together</span>, but arranged irregularly. They are still close to their neighbours and do not <span class="keyword green">move past one another</span>. Which state does it represent?</p>
+  <div class="choices">
+   <button class="choice" onclick="diagramAnswer(false,this)">A liquid</button>
+   <button class="choice" onclick="diagramAnswer(true,this)">An <span class="keyword pink">amorphous</span> solid</button>
+   <button class="choice" onclick="diagramAnswer(false,this)">A gas</button>
+   <button class="choice" onclick="diagramAnswer(false,this)">A <span class="keyword">crystalline</span> solid</button>
+  </div>
+  <div class="feedback" id="diagramFeedback"></div>
+ </div>
+
+ <button class="small" style="margin-top:14px" onclick="complete('lab',this)">✓ Mark lab complete</button>
+</section>
+
+<section class="section" id="games">
+ <div class="section-head"><div><div class="eyebrow">STAGE 03 · PLAY TO LEARN</div><h2>Mini-game arcade 🎮</h2><p class="sub">Use what you have just learned. Feedback explains the science behind each answer.</p></div><span class="tag skill">PRACTICE</span></div>
+ <div class="game-tabs"><button class="active" onclick="showGame('sort',this)">Particle Sorter</button><button onclick="showGame('predict',this)">Predict the Particles</button><button onclick="showGame('detective',this)">Chemistry Detective</button></div>
+ <div class="card game-panel active" id="game-sort"><span class="tag skill">GAME 01</span><h3>Particle Sorter</h3><p>Which state or structure matches the description?</p><div id="sortQuestion" class="score">Particles in a regular, repeating three-dimensional arrangement.</div><div class="choices"><button class="choice" onclick="sortAnswer('<span class="keyword">crystalline</span> solid',this)"><span class="keyword">crystalline</span> solid</button><button class="choice" onclick="sortAnswer('<span class="keyword pink">amorphous</span> solid',this)"><span class="keyword pink">amorphous</span> solid</button><button class="choice" onclick="sortAnswer('Liquid',this)">Liquid</button><button class="choice" onclick="sortAnswer('Gas',this)">Gas</button></div><div class="feedback" id="sortFeedback"></div><button class="small secondary" onclick="nextSort()">Next challenge →</button></div>
+ <div class="card game-panel" id="game-predict"><span class="tag skill">GAME 02</span><h3>Predict the Particles</h3><p id="predictQuestion" class="score">A gas is placed in a larger container. What happens to its average particle spacing?</p><div class="choices"><button class="choice" onclick="predictAnswer(0,this)">It increases.</button><button class="choice" onclick="predictAnswer(1,this)">It decreases.</button><button class="choice" onclick="predictAnswer(2,this)">It must stay exactly the same.</button><button class="choice" onclick="predictAnswer(3,this)">All particles stop moving.</button></div><div class="feedback" id="predictFeedback"></div><button class="small secondary" onclick="nextPredict()">Next scenario →</button></div>
+ <div class="card game-panel" id="game-detective"><span class="tag skill">GAME 03</span><h3>Chemistry Detective 🕵️</h3><p class="score">A student writes: “Particles in a solid are completely motionless.”</p><p>What is the scientific correction?</p><div class="choices"><button class="choice" onclick="detectAnswer(0,this)">They <span class="keyword">vibrate around relatively fixed positions</span>.</button><button class="choice" onclick="detectAnswer(1,this)">They move freely throughout the container.</button><button class="choice" onclick="detectAnswer(2,this)">They are always widely separated.</button><button class="choice" onclick="detectAnswer(3,this)">They continually flow past each other.</button></div><div class="feedback" id="detectFeedback"></div></div>
+ <button class="small" style="margin-top:14px" onclick="complete('games',this)">✓ Mark games complete</button>
+</section>
+
+<section class="section" id="cards">
+ <div class="section-head"><div><div class="eyebrow">STAGE 04 · ACTIVE RECALL</div><h2>Flashcard studio 🃏</h2><p class="sub">Try to answer from memory before revealing the back.</p></div><span class="tag ap">AP EXAM CONTENT</span></div>
+ <div class="card"><div class="progress-label"><span id="cardCount">Card 1 of 10</span><span id="cardKnown">0 known · 0 review</span></div><div class="flashcard" onclick="flipCard()"><div><small id="cardSide">QUESTION · TAP TO REVEAL</small><div class="big" id="cardText">What distinguishes a <span class="keyword">crystalline</span> solid from an <span class="keyword pink">amorphous</span> solid?</div></div></div><div class="flash-actions"><button class="ghost" onclick="rateCard(false)">↺ Review again</button><button class="secondary" onclick="flipCard()">Reveal answer</button><button onclick="rateCard(true)">✓ I know this</button></div><div class="flash-actions"><button class="ghost small" onclick="prevCard()">← Previous</button><button class="ghost small" onclick="nextCard()">Next →</button></div></div>
+ <button class="small" style="margin-top:14px" onclick="complete('cards',this)">✓ Mark flashcards complete</button>
+</section>
+
+<section class="section" id="quiz">
+ <div class="section-head"><div><div class="eyebrow">STAGE 05 · CHECK YOUR UNDERSTANDING</div><h2>AP-style multiple choice 🏆</h2><p class="sub">Original practice questions written for this website. Choose an answer, submit, and read the explanation.</p></div><span class="tag ap">AP TOPIC 3.3</span></div>
+ <div class="card"><form id="quizForm">
+ <div class="question"><p>1. Which particle model best represents a crystalline solid?</p><label><input type="radio" name="q1" value="a">Particles far apart and moving randomly.</label><label><input type="radio" name="q1" value="b">Particles in a regular, repeating arrangement, vibrating around fixed positions.</label><label><input type="radio" name="q1" value="c">Particles close together but freely flowing past one another.</label></div>
+ <div class="question"><p>2. A sample has particles close together in an irregular arrangement. The particles remain in fixed relative positions and vibrate. What is the sample?</p><label><input type="radio" name="q2" value="a">A gas</label><label><input type="radio" name="q2" value="b">A liquid</label><label><input type="radio" name="q2" value="c">An amorphous solid</label></div>
+ <div class="question"><p>3. Which feature allows a liquid to flow while maintaining a definite volume?</p><label><input type="radio" name="q3" value="a">Its particles can move past one another while remaining close together.</label><label><input type="radio" name="q3" value="b">Its particles are fixed in a repeating lattice.</label><label><input type="radio" name="q3" value="c">Its particles are widely separated.</label></div>
+ <div class="question"><p>4. Why are the molar volumes of the solid and liquid phases of many substances similar?</p><label><input type="radio" name="q4" value="a">Particles in both phases remain close together.</label><label><input type="radio" name="q4" value="b">Particles stop moving when a solid melts.</label><label><input type="radio" name="q4" value="c">Both phases expand to fill their containers.</label></div>
+ <div class="question"><p>5. A gas sample is compressed into a smaller container at constant temperature. Which change is expected?</p><label><input type="radio" name="q5" value="a">Average particle spacing increases.</label><label><input type="radio" name="q5" value="b">Average particle spacing decreases.</label><label><input type="radio" name="q5" value="c">Particles become fixed in a regular arrangement.</label></div>
+ <div class="question"><p>6. Which statement best describes gas particles in the AP particle model?</p><label><input type="radio" name="q6" value="a">They are widely spaced on average and move constantly.</label><label><input type="radio" name="q6" value="b">They vibrate around fixed positions.</label><label><input type="radio" name="q6" value="c">They remain in close contact and flow past one another.</label></div>
+ <div class="question"><p>7. Which factors can affect gas particle collision frequency and average spacing?</p><label><input type="radio" name="q7" value="a">Temperature, pressure and volume</label><label><input type="radio" name="q7" value="b">Colour and container material only</label><label><input type="radio" name="q7" value="c">The name of the gas only</label></div>
+ <div class="question"><p>8. Which statement about interparticle forces in the AP model of gases is most accurate?</p><label><input type="radio" name="q8" value="a">They hold particles in fixed positions.</label><label><input type="radio" name="q8" value="b">Their effects on overall gas behaviour are minimal.</label><label><input type="radio" name="q8" value="c">They prevent gas particles from colliding.</label></div>
+ <button type="button" onclick="gradeQuiz()">Submit answers</button></form><div id="quizResult" class="feedback"></div></div>
+</section>
+
+<section class="section" id="extra">
+ <div class="section-head"><div><div class="eyebrow">STAGE 06 · GO A LITTLE FURTHER</div><h2>Phase diagrams & phase changes 🌡️</h2><p class="sub">Useful chemistry enrichment. Read this to understand the big picture, but note the AP exam boundary below.</p></div><span class="tag extra">ENRICHMENT · NOT TESTED IN TOPIC 3.3</span></div>
+ <div class="card">
+  <span class="tag extra">PHASE DIAGRAM</span><h3>What does a phase diagram show?</h3>
+  <p>A <b>phase diagram</b> maps which state of a substance is stable at different temperatures and pressures.</p>
+  <div class="phase-figure">
+   <svg viewBox="0 0 660 420" role="img" aria-label="Schematic pressure-temperature phase diagram showing solid, liquid and gas regions, phase boundaries, triple point and critical point">
+    <defs><marker id="arrowAxis" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#34466d" stroke-width="1.2"/></marker></defs>
+    <path d="M82 350 V35 M82 350 H615" stroke="#34466d" stroke-width="3" marker-end="url(#arrowAxis)" fill="none"/>
+    <path d="M82 350 L315 95 Q340 60 367 75 Q405 100 470 120" fill="none" stroke="#8056df" stroke-width="4"/>
+    <path d="M315 95 Q340 60 367 75 Q400 95 445 105" fill="none" stroke="#8056df" stroke-width="4"/>
+    <path d="M315 95 C360 170 420 250 555 315" fill="none" stroke="#f0789a" stroke-width="4"/>
+    <path d="M445 105 C500 125 535 190 555 315" fill="none" stroke="#f0789a" stroke-width="4" stroke-dasharray="7 5"/>
+    <circle cx="315" cy="95" r="7" fill="#ffca45" stroke="#202744" stroke-width="2"/>
+    <circle cx="555" cy="315" r="7" fill="#45c7a0" stroke="#202744" stroke-width="2"/>
+    <text x="185" y="195" font-size="24" font-weight="800" fill="#3978f6">SOLID</text>
+    <text x="410" y="190" font-size="24" font-weight="800" fill="#8056df">LIQUID</text>
+    <text x="390" y="300" font-size="24" font-weight="800" fill="#168b69">GAS</text>
+    <text x="330" y="75" font-size="14" font-weight="800" fill="#765600">Triple point</text>
+    <text x="470" y="345" font-size="14" font-weight="800" fill="#137b59">Critical point</text>
+    <text x="340" y="402" text-anchor="middle" font-size="16" font-weight="800" fill="#34466d">Temperature →</text>
+    <text x="24" y="200" transform="rotate(-90 24 200)" text-anchor="middle" font-size="16" font-weight="800" fill="#34466d">Pressure →</text>
+    <text x="93" y="370" font-size="11" fill="#66728a">Schematic only · not to scale</text>
+   </svg>
+  </div>
+  <p class="caption-note">The regions identify the stable phase. The curves are boundaries where two phases can coexist in equilibrium. This drawing is schematic: real diagrams have substance-specific shapes and scales.</p>
+ </div>
+ <div class="grid" style="margin-top:15px">
+  <div class="card"><span class="tag extra">READING THE DIAGRAM</span><h3>Three regions</h3><ul><li><b>Solid region:</b> solid is the stable phase.</li><li><b>Liquid region:</b> liquid is the stable phase.</li><li><b>Gas region:</b> gas is the stable phase.</li></ul><p>A point inside a region represents the phase stable at that temperature and pressure.</p></div>
+  <div class="card"><span class="tag extra">PHASE BOUNDARIES</span><h3>What do the lines mean?</h3><ul><li><b>Solid–liquid line:</b> melting/freezing equilibrium.</li><li><b>Liquid–gas line:</b> vaporisation/condensation equilibrium.</li><li><b>Solid–gas line:</b> sublimation/deposition equilibrium.</li></ul><p>Moving across a boundary changes which phase is stable.</p></div>
+  <div class="card"><span class="tag extra">SPECIAL POINT</span><h3>Triple point</h3><p>The unique temperature and pressure at which solid, liquid and gas coexist in equilibrium.</p></div>
+  <div class="card"><span class="tag extra">SPECIAL POINT</span><h3>Critical point</h3><p>The endpoint of the liquid–gas boundary. Above the critical temperature and pressure, there is no distinct liquid–gas phase boundary; the substance is a <b>supercritical fluid</b>.</p></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <span class="tag extra">PHASE CHANGES</span><h3>Names you should recognise</h3>
+  <div class="tablewrap"><table><thead><tr><th>Change</th><th>Direction</th><th>What happens</th></tr></thead><tbody>
+   <tr><td><b>Melting / fusion</b></td><td>Solid → liquid</td><td>Solid becomes liquid.</td></tr>
+   <tr><td><b>Freezing</b></td><td>Liquid → solid</td><td>Liquid becomes solid.</td></tr>
+   <tr><td><b>Vaporisation</b></td><td>Liquid → gas</td><td>Includes evaporation and boiling.</td></tr>
+   <tr><td><b>Condensation</b></td><td>Gas → liquid</td><td>Gas becomes liquid.</td></tr>
+   <tr><td><b>Sublimation</b></td><td>Solid → gas</td><td>Solid changes directly to gas.</td></tr>
+   <tr><td><b>Deposition</b></td><td>Gas → solid</td><td>Gas changes directly to solid.</td></tr>
+  </tbody></table></div>
+  <div class="callout"><b>Energy pattern:</b> melting, vaporisation and sublimation absorb energy (endothermic). Freezing, condensation and deposition release energy (exothermic).</div>
+ </div>
+ <div class="grid" style="margin-top:15px">
+  <div class="card"><span class="tag extra">RELATED IDEA</span><h3>Heating curves</h3><p>A heating curve plots temperature against heat added. Sloped sections show temperature rising within one phase. Flat sections show a phase change occurring at constant temperature (for a pure substance at constant pressure), while energy changes the phase rather than raising the temperature.</p></div>
+  <div class="card"><span class="tag extra">RELATED IDEA</span><h3>Other states and unusual behaviour</h3><p><b>Plasma</b> is an ionised gas containing charged particles. <b>Superfluidity</b> is an unusual state of flow with essentially zero viscosity, seen in certain materials at very low temperatures. Neither is needed for Topic 3.3.</p></div>
+ </div>
+ <div class="callout"><b>Important AP boundary:</b> The College Board's AP Chemistry Course and Exam Description states that interpreting phase diagrams is not assessed on the AP Exam. The phase-diagram material, heating curves and the additional vocabulary in this section are included as enrichment—not as required Topic 3.3 learning objectives. The core AP content is the particle model taught in Stage 01 and explored in the Particle Lab.</div>
+</section>
+<div class="footer">MATTER QUEST · AP CHEMISTRY TOPIC 3.3 · Built as an interactive learning project<br>Educational models are simplified representations; always use the official CED as the exam-content reference.</div>
+</main>
+<script>
+const done=new Set();
+function complete(id,btn){done.add(id);btn.textContent="✓ Completed";btn.style.background="#168b69";let n=done.size;document.getElementById('progressText').textContent=n+" / 5 completed";document.getElementById('progressBar').style.width=(n/5*100)+"%"}
+let currentPhase='solid';
+const phaseInfo={
+ solid:['Solid','Particles are tightly packed in a regular arrangement. Each particle stays near one position and only vibrates slightly.','Tightly packed + tiny vibration. The particles do not travel around the container.'],
+ liquid:['Liquid','Particles are still close together, but the arrangement is irregular. They continually move and slide past nearby particles.','Close together + noticeable local movement. The cluster changes shape but stays gathered.'],
+ gas:['Gas','Particles are widely separated and move rapidly in random directions through the entire container.','Far apart + fast movement across the whole container. A gas spreads to fill all available space.']
+};
+function setPhase(p,btn){
+ currentPhase=p;document.querySelectorAll('[data-phase]').forEach(x=>x.classList.toggle('active',x.dataset.phase===p));
+ document.getElementById('phaseTitle').textContent=phaseInfo[p][0];
+ document.getElementById('phaseDesc').textContent=phaseInfo[p][1];
+ document.getElementById('labExplain').textContent=phaseInfo[p][2];
+ document.getElementById('spacing').value=p==='gas'?5:p==='liquid'?2:1;
+ document.getElementById('motion').value=p==='solid'?1:p==='liquid'?3:5;
+ renderParticles();
+}
+function renderParticles(){
+ const box=document.getElementById('particleBox');if(!box)return;box.innerHTML='';
+ const n=currentPhase==='gas'?18:25;
+ for(let i=0;i<n;i++){
+  const el=document.createElement('i');el.className='particle';
+  let x,y,duration,delay,dx,dy;
+  if(currentPhase==='solid'){
+   const c=i%5,r=Math.floor(i/5),gap=7.1;
+   x=50+(c-2)*gap;y=50+(r-2)*gap;
+   duration=(.16+(i%4)*.025)+'s';delay=(-i*.07)+'s';
+   dx=(i%2?1.1:-1.1);dy=(i%3?1:-1);
+   el.style.width='15px';el.style.height='15px';
+   el.style.animation=`solidVibrate ${duration} ${delay} infinite alternate ease-in-out`;
+  }else if(currentPhase==='liquid'){
+   const c=i%5,r=Math.floor(i/5);
+   x=30+c*10+(rseed(i)*5-2.5);y=27+r*12+(rseed(i+20)*5-2.5);
+   duration=(.85+(i%5)*.13)+'s';delay=(-rseed(i+9)*1.2)+'s';
+   dx=(rseed(i+40)*14-7);dy=(rseed(i+70)*13-6.5);
+   el.style.animation=`liquidMove ${duration} ${delay} infinite alternate ease-in-out`;
+  }else{
+   x=8+rseed(i+101)*84;y=8+rseed(i+202)*84;
+   duration=(.65+(i%6)*.11)+'s';delay=(-rseed(i+303)*1.5)+'s';
+   dx=(rseed(i+404)*150-75);dy=(rseed(i+505)*145-72);
+   el.style.width='12px';el.style.height='12px';
+   el.style.animation=`gasMove ${duration} ${delay} infinite alternate linear`;
+  }
+  el.style.left=x+'%';el.style.top=y+'%';
+  el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');
+  box.appendChild(el);
+ }
+}
+function rseed(n){return ((Math.sin(n*12.9898)*43758.5453)%1+1)%1}
+const particleStyle=document.createElement('style');
+particleStyle.textContent=`
+@keyframes solidVibrate{from{transform:translate(-50%,-50%) translate(-1px,1px)}to{transform:translate(-50%,-50%) translate(1px,-1px)}}
+@keyframes liquidMove{from{transform:translate(-50%,-50%) translate(calc(var(--dx)*-.35),calc(var(--dy)*-.35))}to{transform:translate(-50%,-50%) translate(var(--dx),var(--dy))}}
+@keyframes gasMove{from{transform:translate(-50%,-50%) translate(calc(var(--dx)*-1),calc(var(--dy)*-1))}to{transform:translate(-50%,-50%) translate(var(--dx),var(--dy))}}
+`;
+document.head.appendChild(particleStyle);renderParticles();
+
+
+const microLessons=[
+['THE BIG PICTURE','Matter is made of particles.','The properties of a solid, liquid or gas can be explained by how its particles are arranged and how they move.','Keep asking: how close are the particles, and how freely can they move?','3.3.A · OVERVIEW'],
+['SOLIDS','Solid particles are tightly packed.','Particles in a solid are close to neighbouring particles.','A solid is not a collection of widely separated particles.','3.3.A.1 · SOLIDS'],
+['SOLIDS','Solid particles do move.','They vibrate around relatively fixed positions rather than travelling freely through the sample.','Remember: vibrating does not mean motionless.','3.3.A.1 · SOLIDS'],
+['SOLIDS','Crystalline solids have repeating order.','Their particles form a regular, repeating three-dimensional arrangement.','Table salt is a familiar example of a crystalline solid.','3.3.A.1 · SOLIDS'],
+['SOLIDS','Amorphous solids lack regular order.','Their particles do not form a regular, repeating arrangement, but the material is still a solid.','Glass is a familiar example. Irregular arrangement does not make it a liquid.','3.3.A.1 · SOLIDS'],
+['SOLIDS','What helps determine solid structure?','Interparticle interactions and the ways particles can pack together influence the structure of a solid.','Think about both attractions/repulsions and how the particles fit together.','3.3.A.1 · SOLIDS'],
+['LIQUIDS','Liquid particles stay close together.','Particles in a liquid remain in close contact with their neighbours.','This helps explain why a liquid has a definite volume.','3.3.A.2 · LIQUIDS'],
+['LIQUIDS','Liquid particles continually move.','They move and collide, and can move past one another.','That ability to move past neighbours lets a liquid flow.','3.3.A.2 · LIQUIDS'],
+['LIQUIDS','A liquid takes the shape of its container.','It has a definite volume but does not have a definite shape.','Water changes shape in a glass while the amount of water occupies a definite volume.','3.3.A.2 · LIQUIDS'],
+['COMPARISON','Solids and liquids often have similar molar volumes.','Molar volume is the volume occupied by one mole of a substance.','The key reason: particles remain close together in both phases.','3.3.A.3 · COMPARISON'],
+['GASES','Gas particles are far apart on average.','Compared with solids and liquids, gas particles have much larger average separations.','Large spaces between particles help make gases compressible.','3.3.A.4 · GASES'],
+['GASES','Gas particles move rapidly and randomly.','They travel through the container and collide with one another and the container walls.','Unlike a solid, a gas does not keep particles near fixed positions.','3.3.A.4 · GASES'],
+['GASES','A gas fills its container.','A gas has neither a definite shape nor a definite volume.','It expands to occupy all the available container volume.','3.3.A.4 · GASES'],
+['GASES','Temperature, pressure and volume matter.','These variables affect gas particle spacing and collision frequency.','For a fixed amount of gas, compression into a smaller volume brings particles closer together.','3.3.A.4 · GASES'],
+['GASES','Interparticle forces have minimal overall effect.','In the AP particle model, the effects of forces between gas particles on overall gas behaviour are minimal.','The model focuses on widely spaced particles in constant motion.','3.3.A.4 · GASES'],
+['RECAP','The particle model explains the visible properties.','Spacing, arrangement and motion help explain shape, volume, flow and compressibility.','Solid: close and vibrating. Liquid: close and mobile. Gas: far apart and fast.','RECAP · AP TOPIC 3.3']
+];
+let lessonI=0;
+function renderLesson(){
+ const L=microLessons[lessonI];
+ document.getElementById('lessonKicker').textContent=L[0];
+ document.getElementById('lessonTitle').textContent=L[1];
+ document.getElementById('lessonSentence').textContent=L[2];
+ document.getElementById('lessonExample').textContent=L[3];
+ document.getElementById('lessonTag').textContent=L[4];
+ document.getElementById('lessonCount').textContent=(lessonI+1)+' / '+microLessons.length;
+ document.getElementById('lessonProgress').style.width=((lessonI+1)/microLessons.length*100)+'%';
+ document.getElementById('lessonPrev').disabled=lessonI===0;
+ document.getElementById('lessonNext').textContent=lessonI===microLessons.length-1?'Start again ↻':'Next →';
+}
+function lessonNext(){lessonI=lessonI===microLessons.length-1?0:lessonI+1;renderLesson()}
+function lessonPrev(){lessonI=Math.max(0,lessonI-1);renderLesson()}
+renderLesson();
+function labAnswer(btn,ok){let f=document.getElementById('labFeedback');f.className='feedback show';f.textContent=ok?'Exactly. Liquid particles stay close together but can move past one another. In a solid, particles have limited motion and do not undergo overall translation.':'Not quite. Think about how particles move relative to their neighbours in a liquid versus a solid.'} function diagramAnswer(ok){let f=document.getElementById('diagramFeedback');f.className='feedback show';f.textContent=ok?'Correct! An amorphous solid lacks a regular, orderly arrangement, but its particles still have limited motion and do not flow past one another.':'Not quite. Irregular arrangement alone does not make a substance a liquid. Check whether the particles can move past one another.'}
+function showGame(id,btn){document.querySelectorAll('.game-tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.game-panel').forEach(p=>p.classList.remove('active'));document.getElementById('game-'+id).classList.add('active')}
+const sortQs=[['Particles in a regular, repeating three-dimensional arrangement.','Crystalline solid','Crystalline solids have regular, repeating three-dimensional order.'],['Particles with no regular, orderly arrangement but limited motion.','Amorphous solid','Amorphous solids lack long-range regular order, but their particles still have limited motion.'],['Particles remain close together and continually move and collide.','Liquid','Liquid particles are close together and move past one another.'],['Particles move constantly and spread throughout their container.','Gas','Gas particles are widely spaced on average and fill the available container.']];
+let sortI=0;function sortAnswer(v){let q=sortQs[sortI],f=document.getElementById('sortFeedback');f.className='feedback show';f.textContent=(v===q[1]?'Correct! ':'Not quite. The answer is '+q[1]+'. ')+q[2]}
+function nextSort(){sortI=(sortI+1)%sortQs.length;document.getElementById('sortQuestion').textContent=sortQs[sortI][0];document.getElementById('sortFeedback').className='feedback'}
+const predQs=[['A gas is placed in a larger container. What happens to its average particle spacing?',['It increases.','It decreases.','It must stay exactly the same.','All particles stop moving.'],0,'With more volume available to the same sample, its average particle spacing increases.'],['Which statement best describes particles in a liquid?',['They are fixed in a lattice.','They remain close and move continuously.','They are widely separated.','They do not collide.'],1,'Liquid particles are in close contact and continually move and collide.'],['What is true of particles in a solid?',['They are perfectly still.','They move freely across the container.','Their motion is limited; they vibrate around positions.','They are widely spaced.'],2,'Solid particles still move, but their motion is limited and they do not undergo overall translation relative to one another.']];
+let predI=0;function nextPredict(){predI=(predI+1)%predQs.length;document.getElementById('predictQuestion').textContent=predQs[predI][0];document.querySelectorAll('#game-predict .choice').forEach((b,i)=>b.textContent=predQs[predI][1][i]);document.getElementById('predictFeedback').className='feedback'}
+function predictAnswer(i){let q=predQs[predI],f=document.getElementById('predictFeedback');f.className='feedback show';f.textContent=(i===q[2]?'Correct! ':'Not quite. '+q[1][q[2]]+' ')+q[3]}
+function detectAnswer(i){let f=document.getElementById('detectFeedback');f.className='feedback show';f.textContent=i===0?'Case solved! Solid particles vibrate around relatively fixed positions; they are not completely motionless.':'Look again at the defining motion of solid particles. They have limited motion, not free translation or liquid-like flow.'}
+const cards=[['What distinguishes crystalline and amorphous solids?','Crystalline: regular repeating 3D structure. Amorphous: no regular, orderly arrangement.'],['Do particles in a solid move?','Yes. Their motion is limited; they vibrate around positions.'],['How are liquid particles arranged?','They remain in close contact.'],['How do liquid particles move?','They continually move, collide and can pass one another.'],['What influences liquid particle arrangement and movement?','Interparticle forces, including polarity and hydrogen bonding, and temperature.'],['Why do solid and liquid phases typically have similar molar volumes?','Particles are in close contact in both phases.'],['How do gas particles move?','They are in constant motion.'],['What affects gas collision frequency and average spacing?','Temperature, pressure and volume.'],['Does a gas have a definite shape or volume?','No. It expands to fill its container.'],['Why are gases readily compressible?','Their particles are widely spaced on average.']];
+let cardI=0,flipped=false,known=0,review=0;function showCard(){document.getElementById('cardCount').textContent=`Card ${cardI+1} of ${cards.length}`;document.getElementById('cardSide').textContent=flipped?'ANSWER':'QUESTION · TAP TO REVEAL';document.getElementById('cardText').textContent=cards[cardI][flipped?1:0];document.getElementById('cardKnown').textContent=known+' known · '+review+' review'}function flipCard(){flipped=!flipped;showCard()}function nextCard(){cardI=(cardI+1)%cards.length;flipped=false;showCard()}function prevCard(){cardI=(cardI+cards.length-1)%cards.length;flipped=false;showCard()}function rateCard(k){if(!flipped){flipCard();return}if(k)known++;else review++;nextCard();}showCard();
+const answers={q1:'b',q2:'c',q3:'a',q4:'a',q5:'b',q6:'a',q7:'a',q8:'b'};
+const explain={q1:'Crystalline solids have regular repeating order, and their particles vibrate around relatively fixed positions.',q2:'An amorphous solid lacks regular order but still has the limited particle motion of a solid.',q3:'Liquid particles stay close together and can move past one another, allowing flow.',q4:'Particles remain close together in both the solid and liquid phases, so their molar volumes are typically similar.',q5:'Compressing the same gas sample into a smaller volume decreases its average particle spacing.',q6:'Gas particles are widely spaced on average and move constantly.',q7:'Temperature, pressure and volume influence gas particle spacing and collision frequency.',q8:'The AP particle model treats the effects of interparticle forces on overall gas behaviour as minimal.'};
+function gradeQuiz(){let score=0,missing=0;for(let q in answers){let chosen=document.querySelector(`input[name="${q}"]:checked`);if(!chosen){missing++;continue}if(chosen.value===answers[q])score++}let f=document.getElementById('quizResult');f.className='feedback show';f.innerHTML=`<div class="score">You scored ${score} / 10</div>${missing?`You left ${missing} question(s) unanswered. `:''}<br>`+Object.keys(answers).map((q,i)=>`${i+1}. ${document.querySelector(`input[name="${q}"]:checked`)?.value===answers[q]?'✓':'↺'} ${explain[q]}`).join('<br>')+(score>=9?'<br><b>Excellent work — Topic 3.3 is looking strong!</b>': '<br><b>Review the explanations above, then try again.</b>');if(score>=9)complete('quiz',document.querySelector('#quiz button'))}
+</script>
+</body></html>
